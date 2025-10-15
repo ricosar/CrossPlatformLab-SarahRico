@@ -1,0 +1,54 @@
+name: Multi-OS Testing - Sarah Rico
+
+#Triggers whenever there is a push on main
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      #Printing Testing on Ubuntu...
+      - name: Printing "Testing on Ubuntu..."
+        run: echo "Testing on Ubuntu..."
+      
+      #Printing OS information
+      - name: Print OS information
+        run: uname -a
+      
+      #Creating test file
+      - name: Creating a test file named test-ubuntu.txt
+        run: echo "Ubuntu test by Sarah Rico" > test-ubuntu.txt
+
+      #Display the file content
+      - name: Display file content
+        run: cat test-ubuntu.txt
+      
+      #Printing Ubuntu tests completed
+      - name: Printing "Ubuntu tests completed"
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      #Printing Testing on Windows...
+      - name: Printing "Testing on Windows..."
+        run: echo "Testing on Windows..."
+      
+      #Printing OS information
+      - name: Print OS information
+        run: systeminfo
+      
+      #Creating test file
+      - name: Creating a test file named test-windows.txt
+        run: echo "Windows test by Sarah Rico" > test-windows.txt
+
+      #Display the file content
+      - name: Display file content
+        run: type test-windows.txt   # 'type' works on Windows, not 'cat'
+      
+      #Printing Windows tests completed
+      - name: Printing "Windows tests completed"
+        run: echo "Windows tests completed"
